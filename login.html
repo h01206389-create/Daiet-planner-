@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - Diet Planner</title>
+
+<link rel="icon" href="https://cdn-icons-png.flaticon.com/512/1046/1046784.png">
+
+<style>
+body<script>if ( !localStorage.getItem("user")) {
+  window.location.href="login.html";
+}
+
+</script> {
+  margin: 0;
+  font-family: Arial;
+  background: linear-gradient(135deg, #4CAF50, #2E7D32);
+}
+
+.container {
+  max-width: 350px;
+  margin: 80px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  text-align: center;
+}
+
+h2 {
+  color: #2E7D32;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 15px;
+  background: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+.switch {
+  margin-top: 10px;
+  color: #4CAF50;
+  cursor: pointer;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+  <h2 id="title">Login</h2>
+
+  <input type="text" id="username" placeholder="Username">
+  <input type="password" id="password" placeholder="Password">
+
+  <button onclick="login()">Login</button>
+
+  <div class="switch" onclick="toggleMode()">
+    Don't have an account? Sign up
+  </div>
+
+  <p id="msg"></p>
+</div>
+
+<script>
+let isLogin = true;
+
+function toggleMode() {
+  isLogin = !isLogin;
+
+  document.getElementById("title").innerText = isLogin ? "Login" : "Sign Up";
+  document.querySelector("button").innerText = isLogin ? "Login" : "Sign Up";
+  document.querySelector(".switch").innerText =
+    isLogin ? "Don't have an account? Sign up" : "Already have an account? Login";
+}
+
+function login() {
+  let user = document.getElementById("username").value;
+  let pass = document.getElementById("password").value;
+  let msg = document.getElementById("msg");
+
+  if (!user || !pass) {
+    msg.innerText = "Fill all fields!";
+    msg.style.color = "red";
+    return;
+  }
+
+  if (isLogin) {
+    let savedUser = localStorage.getItem("user");
+    let savedPass = localStorage.getItem("pass");
+
+    if (user === savedUser && pass === savedPass) {
+      msg.style.color = "green";
+      msg.innerText = "Login successful!";
+      setTimeout(() => {
+        window.location.href = "index.html";
+      }, 1000);
+    } else {
+      msg.style.color = "red";
+      msg.innerText = "Invalid login!";
+    }
+  } else {
+    localStorage.setItem("user", user);
+    localStorage.setItem("pass", pass);
+
+    msg.style.color = "green";
+    msg.innerText = "Account created! Now login.";
+  }
+}
+</script>
+
+<script>
+  function signup() {
+    const username = document.getElementById("signupUser").value;
+    const password = document.getElementById("signupPass").value;
+    
+    if (username === "" || password === "") {
+      alert("Please fill all fields");
+      return;
+    }
+    
+    // Save user data
+    localStorage.setItem("user", username);
+    localStorage.setItem("pass", password);
+    
+    alert("Signup successful! Now login.");
+  }
+</script><input type="text" id="signupUser" placeholder="Username">
+<input type="password" id="signupPass" placeholder="Password"><script>
+  function login() {
+    const username = document.getElementById("loginUser").value;
+    const password = document.getElementById("loginPass").value;
+    
+    const savedUser = localStorage.getItem("user");
+    const savedPass = localStorage.getItem("pass");
+    
+    if (username === savedUser && password === savedPass) {
+      alert("Login successful!");
+      
+      // ✅ REDIRECT TO HOME PAGE
+      window.location.href = "index.html";
+      
+    } else {
+      alert("Wrong username or password");
+    }
+  }
+</script></body>
+</html><button onclick="logout()">Logout</button>
+
+<script>
+  function logout() {
+    localStorage.removeItem("user");
+    localStorage.removeItem("pass");
+    window.location.href = "login.html";
+  }
+</script><input type="text" id="loginUser" placeholder="Username">
+<input type="password" id="loginPass" placeholder="Password">

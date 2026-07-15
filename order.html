@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Meals</title>
+
+<link rel="icon" href="https://cdn-icons-png.flaticon.com/512/1046/1046784.png">
+
+<style>
+body {
+  font-family: Arial;
+  background: #f4f4f4;
+  margin: 0;
+}
+
+.container {
+  max-width: 400px;
+  margin: 30px auto;
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+}
+
+h1 {
+  text-align: center;
+  color: #2E7D32;
+}
+
+.meal {
+  display: flex;
+  justify-content: space-between;
+  margin: 10px 0;
+  padding: 10px;
+  background: #f1f8e9;
+  border-radius: 10px;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 20px;
+  background: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+.success {
+  margin-top: 15px;
+  text-align: center;
+  color: green;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+  <h1>🍽️ Order Meals</h1>
+
+  <div class="meal">
+    <span>Rice & Chicken</span>
+    <input type="checkbox" value="Rice & Chicken">
+  </div>
+
+  <div class="meal">
+    <span>Beans & Plantain</span>
+    <input type="checkbox" value="Beans & Plantain">
+  </div>
+
+  <div class="meal">
+    <span>Yam & Egg</span>
+    <input type="checkbox" value="Yam & Egg">
+  </div>
+
+  <button onclick="placeOrder()">Place Order</button>
+
+  <div id="msg" class="success"></div>
+</div>
+
+<script>
+function placeOrder() {
+  let selected = [];
+  let checkboxes = document.querySelectorAll("input[type=checkbox]:checked");
+
+  checkboxes.forEach((cb) => {
+    selected.push(cb.value);
+  });
+
+  let msg = document.getElementById("msg");
+
+  if (selected.length === 0) {
+    msg.innerHTML = "Please select a meal!";
+    msg.style.color = "red";
+  } else {
+    msg.innerHTML = "✅ Order placed for: " + selected.join(", ");
+    msg.style.color = "green";
+  }
+}
+</script>
+
+</body>
+</html>

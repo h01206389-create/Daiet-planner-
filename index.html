@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diet Planner</title>
+  
+  <!-- ICON GOES HERE -->
+  <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/1046/1046784.png">
+  
+</he<link rel="manifest" href="manifest.json">ad>>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diet Planner Pro</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #4CAF50, #2E7D32);
+  color: white;
+}
+
+.container {
+  max-width: 400px;
+  margin: 50px auto;
+  background: white;
+  color: black;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+h1 {
+  text-align: center;
+  color: #2E7D32;
+}
+
+input, select {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 15px;
+  background: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #388E3C;
+}
+
+.result {
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 10px;
+  background: #f1f8e9;
+}
+
+.meal {
+  margin-bottom: 10px;
+}
+
+.footer {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 12px;
+  color: gray;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+  <h1>🥗 Diet Planner</h1>
+
+  <label>Weight (kg)</label>
+  <input type="number" id="weight">
+
+  <label>Goal</label>
+  <select id="goal">
+    <option value="lose">Lose Weight</option>
+    <option value="gain">Gain Weight</option>
+  </select>
+
+  <button onclick="generatePlan()">Generate Plan</button>
+
+  <div id="result" class="result" style="display:none;"></div>
+
+  <div class="footer">Powered by Your App 🚀</div>
+</div>
+
+<script>
+function generatePlan() {
+  let goal = document.getElementById("goal").value;
+  let result = document.getElementById("result");
+
+  let meals = "";
+
+  if (goal === "lose") {
+    meals = `
+      <div class="meal"><b>Breakfast:</b> Oatmeal + Fruits</div>
+      <div class="meal"><b>Lunch:</b> Grilled Chicken + Veggies</div>
+      <div class="meal"><b>Dinner:</b> Salad + Fish</div>
+    `;
+  } else {
+    meals = `
+      <div class="meal"><b>Breakfast:</b> Eggs + Bread + Milk</div>
+      <div class="meal"><b>Lunch:</b> Rice + Chicken + Avocado</div>
+      <div class="meal"><b>Dinner:</b> Pasta + Meat + Smoothie</div>
+    `;
+  }
+
+  result.style.display = "block";
+  result.innerHTML = "<h3>Your Meal Plan</h3>" + meals;
+}
+</script>
+
+<<a href="order.html">
+  <button>Order Meals</button>
+</a>/head>
